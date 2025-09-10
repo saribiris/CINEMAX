@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Ranking";
+    var labels = (string[])ViewBag.Labels;
+    var data = (double[])ViewBag.Data;
+    var counts = (int[])ViewBag.Counts;
+    var top = (string)ViewBag.TopTitle;
+}
+<h2>Top 5 - Mejor calificadas</h2>
+<p class="text-muted">Mejor película: <strong>@top</strong></p>
+<canvas id="chart" height="120"></canvas>
+
+@section Scripts {
+<script>
+    const ctx = document.getElementById('chart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(labels)),
+            datasets: [{
+                label: 'Promedio',
+                data: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(data))
+            }]
+        },
+        options: {
+            scales: { y: { beginAtZero: true, max: 5 } }
+        }
+    });
+</script>
+}

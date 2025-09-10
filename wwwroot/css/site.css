@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;600&display=swap');
+
+body {
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    font-family: 'Quicksand', sans-serif;
+    color: #2c1a1d;
+}
+
+h2, h3, h5 {
+    font-family: 'Fredoka One', cursive;
+    color: #d81b60;
+}
+
+.navbar {
+    background-color: #ff80ab !important;
+    font-family: 'Fredoka One', cursive;
+}
+
+.card {
+    background-color: #fffafc !important;
+    border-radius: 20px;
+    border: 2px solid #ffb6c1;
+    transition: transform 0.2s ease-in-out;
+}
+
+    .card:hover {
+        transform: scale(1.03);
+    }
+
+.card-title::before {
+    content: "?? ";
+}
+
+.btn-primary {
+    background-color: #ec407a;
+    border-color: #ec407a;
+    font-weight: bold;
+}
+
+    .btn-primary:hover {
+        background-color: #d81b60;
+        border-color: #d81b60;
+    }
+
+.page-link {
+    background-color: #fff0f5;
+    border-color: #ec407a;
+    color: #2c1a1d;
+}
+
+.page-item.active .page-link {
+    background-color: #ec407a;
+    border-color: #ec407a;
+}
